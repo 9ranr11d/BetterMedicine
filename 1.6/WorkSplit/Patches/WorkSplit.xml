@@ -38,6 +38,18 @@
     </match>
   </Operation>
 
+  <!-- 생명공학: 아이 작업 나이 제한은 이 목록에 있는 작업만 막는다. 새 칸이 빠져 있으면 3세도 수술하므로 의사(Doctor 10세)와 같게 맞춘다 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Human"]/race/lifeStageWorkSettings</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Human"]/race/lifeStageWorkSettings</xpath>
+      <value>
+        <DWS_Surgery>10</DWS_Surgery>
+        <DWS_PatientCare>10</DWS_PatientCare>
+      </value>
+    </match>
+  </Operation>
+
   <!-- 생명공학: 구급 메카노이드는 의사 칸만 허용돼 있어 새 칸을 추가하지 않으면 수술·급식을 잃는다 -->
   <Operation Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="Mech_Paramedic"]/race/mechEnabledWorkTypes</xpath>
