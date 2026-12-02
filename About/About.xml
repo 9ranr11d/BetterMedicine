@@ -6,9 +6,19 @@
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
   <description>Renamed from "Doctor Work Split". If the mod shows as disabled after the update, re-enable it in the mod list. A one-time "missing mod" warning when loading a save is harmless.
 
-Small medical improvements. XML only, no DLL.
+Small medical improvements. Requires Harmony.
 
 Doctor work split
 Splits the Doctor work type into three columns on the Work tab.
@@ -17,6 +27,9 @@ Splits the Doctor work type into three columns on the Work tab.
 - Patient care: feeding patients and animals, administering hemogen, visiting the sick
 Paramedic mechs keep all three kinds of work. Existing colonists start with the two new columns off.
 If [FSF] Complex Jobs is active, this work split turns itself off (Complex Jobs already has Surgeon and Nurse).
+
+Use the patient's own medicine
+When a doctor tends a colonist (or a colony animal or slave) who is carrying medicine, the doctor takes it from the patient's inventory if it is as good as or better than the medicine the doctor would otherwise use. Respects the patient's medical care setting. Also works for drafted tending, so medicine handed out before an expedition gets used in the field.
 
 Bionic nose
 Adds a bionic nose, made at the fabrication bench (Bionics research) like other bionic parts and installed by surgery on a missing nose. The pawn no longer counts as disfigured, so others stop giving the -15 opinion penalty.
