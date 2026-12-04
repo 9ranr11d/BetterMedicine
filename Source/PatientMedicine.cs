@@ -11,7 +11,7 @@ namespace BetterMedicine
     {
         static HarmonyInit()
         {
-            new Harmony("9ranr11d.BetterMedicine").PatchAll();
+            new Harmony("9ranr11d.BetterMedicine").PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
         }
     }
 
