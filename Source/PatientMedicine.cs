@@ -166,4 +166,34 @@ namespace BetterMedicine
             };
         }
     }
+
+    // 바닐라 JobDriver_TendPatient 의 전역 FailOn 은 "환자 의료 등급이 허용하지 않는 약이면 실패"를 검사한다.
+    // 위 패치가 소집 치료에 등급 밖 소지 약을 골라 주면 job 이 시작 직후 조용히 실패하므로(2026-12-14 노트 자가치료 안 됨),
+    // 소집 치료 job 의 종료·실패 조건을 평가하는 동안만 AllowsMedicine 을 통과시킨다. "치료 안 함"은 그대로 막는다.
+    [HarmonyPatch(typeof(JobDriver), "CheckCurrentToilEndOrFail")]
+    public static class Patch_DraftedTendGradeScope
+    {
+        [System.ThreadStatic] public static bool active;
+
+        public static void Prefix(JobDriver __instance, out bool __state)
+        {
+            __state = active;
+            if (__instance is JobDriver_TendPatient && __instance.job != null && __instance.job.draftedTend) active = true;
+        }
+
+        public static System.Exception Finalizer(System.Exception __exception, bool __state)
+        {
+            active = __state;
+            return __exception;
+        }
+    }
+
+    [HarmonyPatch(typeof(MedicalCareUtility), nameof(MedicalCareUtility.AllowsMedicine))]
+    public static class Patch_AllowsMedicine_DraftedTend
+    {
+        public static void Postfix(MedicalCareCategory cat, ref bool __result)
+        {
+            if (!__result && Patch_DraftedTendGradeScope.active && cat != MedicalCareCategory.NoCare) __result = true;
+        }
+    }
 }
