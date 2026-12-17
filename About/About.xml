@@ -32,6 +32,9 @@ If [FSF] Complex Jobs is active, this work split turns itself off (Complex Jobs 
 Drafted tending uses the patient's own medicine
 When a drafted doctor tends a colonist (or a colony animal or slave) who is carrying medicine, the doctor takes it from the patient's inventory if it is as good as or better than the medicine the doctor carries, whatever the patient's medical care tier allows (even "No meds"; only "No care" still blocks it). Drafted self-tending likewise uses any medicine the pawn carries. If neither the doctor nor the patient carries any, the doctor borrows the best medicine from a colonist standing still within 5 cells of the patient (giving up if that colonist moves away or the hand-off takes too long); self-tending borrows the same way. Undrafted tending is unchanged.
 
+Surgery and childbirth in medical beds
+If a pawn with a scheduled operation, or a mother in labor, is lying in an ordinary bed (often just asleep) while a usable medical bed is free, the pawn now moves to the medical bed first instead of being operated on where they lie. Pawns who can walk get up and go there themselves; downed patients are carried by a doctor. The childbirth ritual button also picks the medical bed. Prisoners still only use prisoner beds. If no medical bed is available, it works as in vanilla.
+
 Bionic nose
 Adds a bionic nose, made at the fabrication bench (Bionics research) like other bionic parts and installed by surgery on a missing nose. The pawn no longer counts as disfigured, so others stop giving the -15 opinion penalty.
 
